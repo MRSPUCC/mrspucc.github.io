@@ -10,13 +10,13 @@
   <meta name="theme-color" content="#F3F2EC">
   <meta property="og:title" content="MRSP-UCC">
   <meta property="og:description" content="Build the future of smart machines.">
-  <meta property="og:url" content="https://mrspucc.github.io/MRSPUCC/">
-  <meta property="og:image" content="https://mrspucc.github.io/MRSPUCC/assets/images/og.png">
+  <meta property="og:url" content="https://mrspucc.github.io/">
+  <meta property="og:image" content="https://mrspucc.github.io/assets/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MRSP-UCC — Build the future of smart machines.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://mrspucc.github.io/MRSPUCC/">
+  <link rel="canonical" href="https://mrspucc.github.io/">
   <link rel="icon" href="./assets/images/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="./assets/images/icons/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="./assets/images/icons/favicon-64.png" type="image/png" sizes="64x64">
@@ -36,7 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261206.4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207.1">
 </head>
 
 <body>
@@ -53,7 +53,7 @@
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
         <a href="#team">Team</a>
-        <a href="#events">Events</a>
+        <a href="#events">Calendar</a>
         <a href="#merchandise">Merchandise</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
@@ -387,11 +387,87 @@
     </div>
 
     <!-- EVENTS -->
-    <div class="view page" id="v-events" hidden>
+    <div class="view page events-page" id="v-events" hidden>
       <div class="wrap">
-        <h1>Events</h1>
-        <p class="sub">Workshops, build days, and competitions.</p>
-        <p class="empty-state">There are no upcoming events posted right now. Check back for workshop and competition updates.</p>
+        <header class="events-heading">
+          <div>
+            <p class="team-kicker">Stay in the loop</p>
+            <h1>Calendar</h1>
+            <p class="sub">Workshops, build days, meetings, and competitions.</p>
+          </div>
+        </header>
+
+        <section class="events-calendar-section" aria-labelledby="events-calendar-title">
+          <div class="events-section-heading">
+            <div>
+              <p class="team-kicker">What’s happening</p>
+              <h2 id="events-calendar-title">Event calendar</h2>
+            </div>
+            <div class="events-month-nav" role="group" aria-label="Change calendar month">
+              <button id="events-previous-month" type="button" aria-label="Previous month">←</button>
+              <h3 id="events-calendar-month" aria-live="polite"></h3>
+              <button id="events-next-month" type="button" aria-label="Next month">→</button>
+            </div>
+          </div>
+          <div class="events-calendar-layout">
+            <div class="events-calendar-card">
+              <table class="events-calendar-grid" aria-label="Monthly event calendar">
+                <thead>
+                  <tr>
+                    <th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th>
+                    <th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th>
+                  </tr>
+                </thead>
+                <tbody id="events-calendar-days"></tbody>
+              </table>
+            </div>
+            <aside class="events-month-list" aria-labelledby="events-month-list-title">
+              <h3 id="events-month-list-title">Events this month</h3>
+              <div id="events-month-items" aria-live="polite"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="lab-hours-section" aria-labelledby="lab-hours-title">
+          <div class="events-section-heading">
+            <div>
+              <p class="team-kicker">Practice together</p>
+              <h2 id="lab-hours-title">Robotics Lab Open Hours</h2>
+            </div>
+            <p class="lab-hours-location"><strong>Location</strong><span>Storage room</span></p>
+          </div>
+          <div class="lab-hours-grid">
+            <article class="lab-hours-day">
+              <h3>Monday</h3><p class="lab-hours-time">10:00 AM–5:00 PM</p>
+              <p class="lab-hours-host"><span>Host on duty</span>Jaren &amp; Derick</p>
+            </article>
+            <article class="lab-hours-day">
+              <h3>Tuesday</h3><p class="lab-hours-time">10:00 AM–5:00 PM</p>
+              <p class="lab-hours-host"><span>Host on duty</span>Tohms &amp; Jhonas</p>
+            </article>
+            <article class="lab-hours-day">
+              <h3>Wednesday</h3><p class="lab-hours-time">10:00 AM–5:00 PM</p>
+              <p class="lab-hours-host"><span>Host on duty</span>Ryan &amp; Jampol</p>
+            </article>
+            <article class="lab-hours-day">
+              <h3>Thursday</h3><p class="lab-hours-time">10:00 AM–5:00 PM</p>
+              <p class="lab-hours-host"><span>Host on duty</span>Andre &amp; Gean</p>
+            </article>
+            <article class="lab-hours-day is-closed">
+              <h3>Friday</h3><p class="lab-hours-time">Closed</p>
+              <p class="lab-hours-host">No scheduled lab hours</p>
+            </article>
+            <article class="lab-hours-day">
+              <h3>Saturday</h3><p class="lab-hours-time">10:00 AM–5:00 PM</p>
+              <p class="lab-hours-host"><span>Host on duty</span>Jampol</p>
+            </article>
+            <article class="lab-hours-day is-closed">
+              <h3>Sunday</h3><p class="lab-hours-time">Closed</p>
+              <p class="lab-hours-host">No scheduled lab hours</p>
+            </article>
+          </div>
+          <p class="lab-hours-note">Lab hours may change during holidays or due to university activities. Check the calendar for updates before visiting.</p>
+        </section>
       </div>
     </div>
 
@@ -685,7 +761,7 @@
     </div>
   </div>
 
-  <script src="assets/js/script.js?v=20261206.2" defer></script>
+  <script src="assets/js/script.js?v=20261207.1" defer></script>
 </body>
 
 </html>

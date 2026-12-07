@@ -33,6 +33,124 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") setM
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 var roadmapCompactLayout = window.matchMedia("(max-width: 860px)");
 
+// Add records as { date: "YYYY-MM-DD", title, time, location, description }.
+var EVENTS = [];
+var eventCalendarMonth = new Date();
+eventCalendarMonth.setDate(1);
+
+function getEventDate(dateString) {
+  var parts = dateString.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(function (part) { return !Number.isFinite(part); })) return null;
+  var date = new Date(parts[0], parts[1] - 1, parts[2]);
+  if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
+  return date;
+}
+
+function renderEventsCalendar() {
+  var monthLabel = document.getElementById("events-calendar-month");
+  if (!monthLabel) return;
+
+  var year = eventCalendarMonth.getFullYear();
+  var month = eventCalendarMonth.getMonth();
+  monthLabel.textContent = eventCalendarMonth.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+
+  var daysContainer = document.getElementById("events-calendar-days");
+  var firstDayOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var weekCount = Math.ceil((firstDayOffset + daysInMonth) / 7);
+  var monthEvents = EVENTS.filter(function (event) {
+    var date = getEventDate(event.date);
+    return date && date.getFullYear() === year && date.getMonth() === month;
+  });
+  daysContainer.textContent = "";
+
+  for (var week = 0; week < weekCount; week += 1) {
+    var row = document.createElement("tr");
+    for (var weekday = 0; weekday < 7; weekday += 1) {
+      var dayNumber = week * 7 + weekday - firstDayOffset + 1;
+      var cell = document.createElement("td");
+      if (dayNumber < 1 || dayNumber > daysInMonth) {
+        cell.className = "is-outside-month";
+      } else {
+        var date = new Date(year, month, dayNumber);
+        var dateString = [year, String(month + 1).padStart(2, "0"), String(dayNumber).padStart(2, "0")].join("-");
+        var dateEvents = monthEvents.filter(function (event) { return event.date === dateString; });
+        var dateWrap = document.createElement("div");
+        var time = document.createElement("time");
+        var dots = document.createElement("span");
+        dateWrap.className = "events-calendar-date";
+        if (date.toDateString() === new Date().toDateString()) dateWrap.classList.add("is-today");
+        time.dateTime = dateString;
+        time.textContent = String(dayNumber);
+        dots.className = "events-calendar-dots";
+        dots.setAttribute("aria-hidden", "true");
+        dateEvents.slice(0, 3).forEach(function () {
+          dots.appendChild(document.createElement("span"));
+        });
+        dateWrap.appendChild(time);
+        dateWrap.appendChild(dots);
+        cell.appendChild(dateWrap);
+      }
+      row.appendChild(cell);
+    }
+    daysContainer.appendChild(row);
+  }
+
+  var items = document.getElementById("events-month-items");
+  items.textContent = "";
+  monthEvents.sort(function (a, b) { return a.date.localeCompare(b.date); });
+  if (!monthEvents.length) {
+    var empty = document.createElement("p");
+    empty.className = "events-empty";
+    empty.textContent = "No events scheduled this month yet. Check back for updates.";
+    items.appendChild(empty);
+    return;
+  }
+
+  var list = document.createElement("div");
+  list.className = "event-list";
+  monthEvents.forEach(function (event) {
+    var date = getEventDate(event.date);
+    var article = document.createElement("article");
+    var time = document.createElement("time");
+    var title = document.createElement("h4");
+    article.className = "event-item";
+    time.dateTime = event.date;
+    time.textContent = date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
+      (event.time ? " · " + event.time : "");
+    title.textContent = event.title;
+    article.appendChild(time);
+    article.appendChild(title);
+    if (event.description) {
+      var description = document.createElement("p");
+      description.textContent = event.description;
+      article.appendChild(description);
+    }
+    if (event.location) {
+      var location = document.createElement("p");
+      location.className = "event-item-location";
+      location.textContent = event.location;
+      article.appendChild(location);
+    }
+    list.appendChild(article);
+  });
+  items.appendChild(list);
+}
+
+function initializeEventsCalendar() {
+  var previousButton = document.getElementById("events-previous-month");
+  if (!previousButton) return;
+  previousButton.addEventListener("click", function () {
+    eventCalendarMonth.setMonth(eventCalendarMonth.getMonth() - 1);
+    renderEventsCalendar();
+  });
+  document.getElementById("events-next-month").addEventListener("click", function () {
+    eventCalendarMonth.setMonth(eventCalendarMonth.getMonth() + 1);
+    renderEventsCalendar();
+  });
+  renderEventsCalendar();
+}
+
 document.querySelectorAll(".faq-list details").forEach(function (detail) {
   var answer = detail.querySelector("p");
   var summary = detail.querySelector("summary");
@@ -2581,5 +2699,6 @@ function route() {
   firstRoute = false;
 }
 window.addEventListener("hashchange", route);
+initializeEventsCalendar();
 initializeRoadmap();
 route();
