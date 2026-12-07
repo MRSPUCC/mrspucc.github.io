@@ -118,7 +118,14 @@ MRSPUCC/
 │   │   └── theme/
 │   │       └── santa_sleigh.svg # Seasonal illustration
 │   └── js/
-│       └── script.js            # Routing and interactive behavior
+│       ├── courses/             # Course-specific roadmap data and lessons
+│       │   ├── get-started.js
+│       │   ├── cpp-beginners.js
+│       │   ├── python-beginners.js
+│       │   ├── spike-prime.js
+│       │   ├── autocad-beginners.js
+│       │   └── felta-aisteam.js
+│       └── script.js            # Routing, rendering, and interactive behavior
 ├── index.html                   # Page markup, content, navigation, and footer
 └── README.md                    # Project documentation
 ```
@@ -143,9 +150,11 @@ Update the placeholder content in `index.html` for:
 - Officer names and roles
 - Weekly robotics lab hours, location, and on-duty hosts
 - Merchandise listings
-- Course and lesson content in `assets/js/script.js`
+- Course and lesson content in the matching file under `assets/js/courses/`
 
 Publish member photos and names only with their consent.
+
+Each course is loaded from its own file under `assets/js/courses/`. Keep shared roadmap rendering and progress behavior in `assets/js/script.js`.
 
 ### Calendar Events
 
