@@ -906,11 +906,9 @@ body:has(#v-roadmap.course-open:not([hidden])) > #site-footer{display:none}
   .roadmap-lesson-actions{align-items:stretch;flex-direction:column}
   .roadmap-continue{width:100%}
 }
-/* Resource links + creator */
+/* Resource links */
 a.roadmap-resource,button.roadmap-resource{width:100%;color:inherit;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
 a.roadmap-resource:hover,button.roadmap-resource:hover{background:#fff7d9}
-.roadmap-creator{color:var(--muted);font-size:.85rem;font-weight:600}
-.roadmap-creator:empty{display:none}
 /* Course complete + survey popup */
 .roadmap-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgb(17 17 17 / 60%);backdrop-filter:blur(4px)}
 .roadmap-modal[hidden]{display:none}
