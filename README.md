@@ -5,13 +5,13 @@
 
   **The official web presence of the Mechatronics and Robotics Society of the Philippines at the University of Caloocan City.**
 
-  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://mrspucc.github.io/MRSPUCC/)
+  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://mrspucc.github.io/)
   [![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-111111?style=for-the-badge&logo=github)](https://pages.github.com/)
   [![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/HTML)
   [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/CSS)
   [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-  [View the Website](https://mrspucc.github.io/MRSPUCC/) · [Report an Issue](https://github.com/MRSPUCC/MRSPUCC/issues) · [Request a Feature](https://github.com/MRSPUCC/MRSPUCC/issues/new)
+  [View the Website](https://mrspucc.github.io/) · [Report an Issue](https://github.com/MRSPUCC/MRSPUCC/issues) · [Request a Feature](https://github.com/MRSPUCC/MRSPUCC/issues/new)
 </div>
 
 ---
@@ -26,7 +26,7 @@ The project uses only HTML, CSS, and vanilla JavaScript, making it lightweight, 
 
 Visit the deployed website at:
 
-**https://mrspucc.github.io/MRSPUCC/**
+**https://mrspucc.github.io/**
 
 ## Features
 
@@ -39,8 +39,11 @@ Visit the deployed website at:
 - Reduced-motion support for users who prefer minimal animation
 - Mobile-safe layouts and sticky navigation
 - Self-paced robotics courses with searchable, level-filtered course cards
-- Course outlines, lesson readers, previous/next navigation, and completion tracking
+- Course outlines, lesson readers, previous/next navigation, and persistent completion tracking
+- Lecture lessons complete when viewed; quizzes require correct answers, and activities are manually self-attested
 - Lesson progress saved locally in the visitor's browser
+- Monthly calendar for upcoming workshops, build days, meetings, and competitions
+- Recurring robotics lab open hours with daily availability and on-duty hosts
 - External membership application support
 - Facebook, Instagram, and email contact links
 
@@ -51,7 +54,7 @@ Visit the deployed website at:
 | Home | `#home` | Organization overview, vision, mission, and areas of expertise |
 | Projects | `#projects` | Showcase of member and organization projects |
 | Team | `#team` | Officer and organization leadership profiles |
-| Events | `#events` | Workshops, build days, competitions, and activities |
+| Calendar | `#events` | Monthly events calendar and recurring robotics lab open hours |
 | Merchandise | `#merchandise` | Official organization apparel and gear |
 | Roadmap | `#roadmap` | Robotics courses, modules, lesson guides, and learning progress |
 | Join | `#join` | Eligibility, application process, commitments, and FAQs |
@@ -138,11 +141,29 @@ Update the placeholder content in `index.html` for:
 
 - Project names and descriptions
 - Officer names and roles
-- Event information
+- Weekly robotics lab hours, location, and on-duty hosts
 - Merchandise listings
 - Course and lesson content in `assets/js/script.js`
 
 Publish member photos and names only with their consent.
+
+### Calendar Events
+
+Upcoming dated events are configured in the `EVENTS` array near the top of `assets/js/script.js`. Add one object per event using a `YYYY-MM-DD` date:
+
+```js
+var EVENTS = [
+  {
+    date: "YYYY-MM-DD",
+    title: "Event title",
+    time: "Start–end time",
+    location: "Event location",
+    description: "Short event details."
+  }
+];
+```
+
+The calendar displays events for the selected month. Leave the array empty when there are no scheduled events.
 
 ### Social Links
 
@@ -166,7 +187,7 @@ It can also be controlled manually using the `season` URL parameter:
 | `?season=off` | Disables the seasonal theme |
 
 ```text
-https://mrspucc.github.io/MRSPUCC/?season=christmas#home
+https://mrspucc.github.io/?season=christmas#home
 ```
 
 ## Deployment
@@ -228,12 +249,11 @@ Please test visual and navigation changes at common desktop and mobile viewport 
 
 ## Project Status
 
-The public website is available, while selected content areas remain placeholders until the organization provides final:
+The public website is available. The calendar and recurring lab hours are implemented; upcoming event entries are maintained in `assets/js/script.js`. Other content areas may need updates as the organization provides final:
 
 - Officer and member information
 - Project records and photographs
-- Event schedules
-- Merchandise listings and resource links for roadmap courses
+- Merchandise listings and additional resource links for roadmap courses
 - Active application form URL
 
 ## Contact
