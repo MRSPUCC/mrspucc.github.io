@@ -140,7 +140,7 @@ Add the approved application form URL in `script.js`:
 var LINKS = { apply: "https://example.com/application" };
 ```
 
-When the value is empty, the application control remains disabled so users are not sent to an invalid destination.
+When the value is empty, the application control remains disabled and the Home and Join pages show that applications are closed. Add the approved form URL when applications are open; the status messages and application button update automatically.
 
 ### Organization Content
 

@@ -36,7 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207.1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208.2">
 </head>
 
 <body>
@@ -129,8 +129,11 @@
             <p>MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of
               Engineering.</p>
             <div class="hero-cta">
-              <a class="btn gold" href="#join">Apply to join</a>
+              <a id="home-join-cta" class="btn gold" href="#join">Apply to join</a>
               <a class="btn line" href="#roadmap">Explore the Roadmap</a>
+            </div>
+            <div class="membership-home-status">
+              <span id="membership-home-status-message">Membership applications are open.</span>
             </div>
           </div>
           <div class="stage">
@@ -475,12 +478,20 @@
     <div class="view page" id="v-join" hidden>
       <div class="wrap">
         <h1>Join us</h1>
-        <p class="sub">Applications are open to eligible UCC College of Engineering students.</p>
+        <p class="sub">Membership is currently open to students enrolled in the UCC College of Engineering at the
+          Bagong Silang Campus. We hope to welcome students from other colleges in the future; expansion plans and
+          timing have not yet been finalized.</p>
+
+        <div class="membership-status" role="status" aria-live="polite">
+          <strong id="membership-status-heading">Applications are open</strong>
+          <p id="membership-status-message">Eligible students enrolled in the UCC College of Engineering at the Bagong
+            Silang Campus can apply using the form below.</p>
+        </div>
 
         <div class="join-actions" role="group" aria-label="Membership application">
           <a id="apply" class="join-application" href="#join" aria-disabled="true" tabindex="-1">
-            <b>Application</b>
-            <span class="go"><span>Apply now</span><span class="go-arrow" aria-hidden="true">→</span></span>
+            <b>Membership application</b>
+            <span class="go"><span id="apply-label">Apply now</span><span class="go-arrow" aria-hidden="true">→</span></span>
           </a>
         </div>
 
@@ -491,8 +502,8 @@
             <article class="join-panel eligibility-panel">
               <span class="join-kicker">Who can apply</span>
               <ul class="eligibility-list">
-                <li>Open exclusively to currently enrolled students of the University of Caloocan City College of
-                  Engineering, Bagong Silang Campus, with no grave disciplinary record.</li>
+                <li>Applicants must be currently enrolled in the UCC College of Engineering at the Bagong Silang
+                  Campus and have no grave disciplinary record.</li>
                 <li>Must have a genuine interest in robotics, mechatronics, automation, or allied engineering fields.
                 </li>
                 <li>Willingness to collaborate on hands-on projects and contribute to team activities.</li>
@@ -553,13 +564,14 @@
               <details>
                 <summary>Can students outside the College of Engineering apply?<span aria-hidden="true">+</span>
                 </summary>
-                <p>Membership is open exclusively to currently enrolled UCC College of Engineering students on the
-                  Bagong Silang Campus.</p>
+                <p>Not at this time. Membership is currently limited to students enrolled in the UCC College of
+                  Engineering at the Bagong Silang Campus. We hope to welcome students from other colleges in the
+                  future, but expansion plans and timing have not yet been finalized.</p>
               </details>
               <details>
                 <summary>Are there membership fees or required equipment?<span aria-hidden="true">+</span></summary>
-                <p>Application and project requirements will be confirmed before an application period opens. Members
-                  will receive details before committing to any fee or purchase.</p>
+                <p>Any fees or required equipment will be clearly communicated before you commit to joining or make a
+                  purchase.</p>
               </details>
               <details>
                 <summary>What happens after I submit the application?<span aria-hidden="true">+</span></summary>
@@ -763,7 +775,7 @@
   <script src="assets/js/courses/get-started.js?v=20261208.2" defer></script>
   <script src="assets/js/courses/cpp-beginners.js?v=20261208.2" defer></script>
   <script src="assets/js/courses/python-beginners.js?v=20261208.2" defer></script>
-  <script src="assets/js/script.js?v=20261208.2" defer></script>
+  <script src="assets/js/script.js?v=20261208.4" defer></script>
 </body>
 
 </html>
