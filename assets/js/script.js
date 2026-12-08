@@ -1,15 +1,39 @@
-// Officers: paste the real links here each semester. Leave empty to keep the button inactive.
-var LINKS = { apply: "" };
+// Update the application form URL when the membership application changes.
+var LINKS = { apply: "https://forms.gle/FP6tDmHJ7WNzrx3w8" };
+var applicationUrl = typeof LINKS.apply === "string" ? LINKS.apply.trim() : "";
 Object.keys(LINKS).forEach(function (k) {
   var el = document.getElementById(k);
-  if (el && LINKS[k]) {
-    el.href = LINKS[k]; el.target = "_blank"; el.rel = "noopener noreferrer";
+  var url = typeof LINKS[k] === "string" ? LINKS[k].trim() : "";
+  if (el && url) {
+    el.href = url; el.target = "_blank"; el.rel = "noopener noreferrer";
     el.removeAttribute("aria-disabled");
     el.removeAttribute("tabindex");
   } else if (el) {
     el.addEventListener("click", function (event) { event.preventDefault(); });
   }
 });
+var applicationOpen = Boolean(applicationUrl);
+var membershipStatusHeading = document.getElementById("membership-status-heading");
+var membershipStatusMessage = document.getElementById("membership-status-message");
+var membershipHomeStatusMessage = document.getElementById("membership-home-status-message");
+var homeJoinCta = document.getElementById("home-join-cta");
+var applicationLabel = document.getElementById("apply-label");
+if (membershipStatusHeading) {
+  membershipStatusHeading.textContent = applicationOpen ? "Applications are open" : "Applications are currently closed";
+}
+if (membershipStatusMessage) {
+  membershipStatusMessage.textContent = applicationOpen
+    ? "Eligible students enrolled in the UCC College of Engineering " +
+      "at the Bagong Silang Campus can apply using the form below."
+    : "We are not accepting membership applications right now. Please check back here for updates.";
+}
+if (membershipHomeStatusMessage) {
+  membershipHomeStatusMessage.textContent = applicationOpen
+    ? "Membership applications are open."
+    : "Membership applications are currently closed.";
+}
+if (homeJoinCta) homeJoinCta.textContent = applicationOpen ? "Apply to join" : "Membership information";
+if (applicationLabel) applicationLabel.textContent = applicationOpen ? "Apply now" : "Applications closed";
 var HOME_TITLE = document.title;
 var nav = document.getElementById("site-nav");
 var toggle = document.querySelector(".nav-toggle");

@@ -67,6 +67,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
 .hero p{font-size:1.25rem;max-width:32rem;margin:1.4rem 0 2rem;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.6rem;border-radius:99px;font-weight:600;text-align:center;text-decoration:none;border:2px solid var(--ink);margin:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.6rem}
+.membership-home-status{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .55rem;margin-top:.85rem;color:var(--muted);font-size:.88rem}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
 .btn.gold:hover{filter:brightness(1.06)}
 .btn.dark{background:#111;color:#fff}
@@ -190,6 +191,9 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;backgroun
   .team-table .team-program{font-size:.73rem}
 }
 .join-actions{margin-top:2.2rem}
+.membership-status{max-width:48rem;margin:1.5rem 0 0;padding:1.1rem 1.25rem;border-left:4px solid var(--gold);border-radius:0 1rem 1rem 0;background:var(--soft)}
+.membership-status strong{display:block;margin-bottom:.25rem;font:800 1rem var(--head)}
+.membership-status p{margin:0;color:var(--muted);font-size:.95rem}
 .join-actions>a{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;min-height:112px;padding:1.25rem 0;text-decoration:none}
 .join-actions>a:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
 .join-kicker{text-transform:uppercase;letter-spacing:.09em;font:800 .75rem var(--head)}
@@ -282,6 +286,7 @@ footer a{color:var(--gold)}
   .hero .hero-mark{width:74%;opacity:1;filter:drop-shadow(0 16px 22px rgb(17 17 17/8%))}
   .hero p{order:3;max-width:28rem;font-size:.94rem;line-height:1.52;margin:.55rem auto 1.15rem}
   .hero-cta{order:4;display:flex;flex-wrap:wrap;justify-content:center;width:min(100%,380px);gap:.55rem}
+  .hero .membership-home-status{order:5;justify-content:center;margin:.75rem auto 0;font-size:.82rem}
   .hero .btn{flex:1 1 150px;padding:.78rem .8rem;font-size:.9rem;white-space:nowrap}
 
   .tiles{grid-template-columns:1fr}
