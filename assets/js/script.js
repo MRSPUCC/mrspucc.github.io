@@ -35,6 +35,36 @@ if (membershipHomeStatusMessage) {
 if (homeJoinCta) homeJoinCta.textContent = applicationOpen ? "Apply to join" : "Membership information";
 if (applicationLabel) applicationLabel.textContent = applicationOpen ? "Apply now" : "Applications closed";
 var HOME_TITLE = document.title;
+var ROUTE_PATHS = {
+  home: "/",
+  projects: "/projects",
+  team: "/team",
+  events: "/calendar",
+  merchandise: "/merchandise",
+  roadmap: "/roadmap",
+  join: "/join"
+};
+function routeNameForPath(pathname) {
+  var path = pathname.replace(/\/+$/, "") || "/";
+  return Object.keys(ROUTE_PATHS).find(function (name) { return ROUTE_PATHS[name] === path; }) || null;
+}
+
+document.addEventListener("click", function (event) {
+  if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  var link = event.target.closest("a");
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+  var url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+  if (url.pathname === location.pathname && url.hash) return;
+  var route = routeNameForPath(url.pathname);
+  if (!route) return;
+
+  event.preventDefault();
+  var nextUrl = ROUTE_PATHS[route] + location.search;
+  if (location.pathname !== ROUTE_PATHS[route] || location.hash) history.pushState(null, "", nextUrl);
+  routeView();
+});
 var nav = document.getElementById("site-nav");
 var toggle = document.querySelector(".nav-toggle");
 var firstRoute = true;
@@ -1180,7 +1210,7 @@ function initializeRoadmapImageLightbox() {
 
 function initializeRoadmap() {
   loadRoadmapProgress();
-  nav.querySelector('a[href="#roadmap"]').addEventListener("click", function () {
+  nav.querySelector('a[href="/roadmap"]').addEventListener("click", function () {
     if (roadmapActiveCourseId) closeRoadmapCourse();
     setMenu(false);
   });
@@ -1277,9 +1307,19 @@ function initializeRoadmap() {
   renderRoadmapCatalog();
 }
 
-function route() {
-  var h = (location.hash || "#home").slice(1);
-  if (!document.getElementById("v-" + h)) h = "home";
+function routeView() {
+  var h = routeNameForPath(location.pathname);
+  if (location.hash) {
+    var legacyRoute = location.hash.slice(1);
+    if (ROUTE_PATHS[legacyRoute]) {
+      h = legacyRoute;
+      history.replaceState(null, "", ROUTE_PATHS[h] + location.search);
+    }
+  }
+  if (!h) {
+    h = "home";
+    history.replaceState(null, "", "/" + location.search);
+  }
   if (h !== "roadmap") {
     if (!document.getElementById("roadmap-complete-modal").hidden) closeRoadmapComplete(false);
     var lightbox = document.getElementById("roadmap-image-lightbox");
@@ -1294,7 +1334,7 @@ function route() {
     activeView.classList.add("view-enter");
   }
   document.querySelectorAll(".bar a").forEach(function (a) {
-    if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === ROUTE_PATHS[h]) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   var heading = document.querySelector("#v-" + h + " h1");
@@ -1307,7 +1347,7 @@ function route() {
   }
   firstRoute = false;
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("popstate", routeView);
 initializeEventsCalendar();
 initializeRoadmap();
-route();
+routeView();

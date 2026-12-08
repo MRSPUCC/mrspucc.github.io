@@ -31,7 +31,7 @@ Visit the deployed website at:
 ## Features
 
 - Responsive navigation for desktop and mobile devices
-- Hash-based navigation with dedicated organization sections
+- Clean path-based navigation with dedicated organization sections
 - Membership eligibility, application steps, commitments, and FAQ content
 - Accessible FAQ controls built with native HTML elements
 - Automatic Christmas theme from December through early January
@@ -51,13 +51,13 @@ Visit the deployed website at:
 
 | Section | Route | Purpose |
 | --- | --- | --- |
-| Home | `#home` | Organization overview, vision, mission, and areas of expertise |
-| Projects | `#projects` | Showcase of member and organization projects |
-| Team | `#team` | Officer and organization leadership profiles |
-| Calendar | `#events` | Monthly events calendar and recurring robotics lab open hours |
-| Merchandise | `#merchandise` | Official organization apparel and gear |
-| Roadmap | `#roadmap` | Robotics courses, modules, lesson guides, and learning progress |
-| Join | `#join` | Eligibility, application process, commitments, and FAQs |
+| Home | `/` | Organization overview, vision, mission, and areas of expertise |
+| Projects | `/projects` | Showcase of member and organization projects |
+| Team | `/team` | Officer and organization leadership profiles |
+| Calendar | `/calendar` | Monthly events calendar and recurring robotics lab open hours |
+| Merchandise | `/merchandise` | Official organization apparel and gear |
+| Roadmap | `/roadmap` | Robotics courses, modules, lesson guides, and learning progress |
+| Join | `/join` | Eligibility, application process, commitments, and FAQs |
 
 ## Technology Stack
 
@@ -65,7 +65,7 @@ Visit the deployed website at:
 | --- | --- |
 | HTML5 | Semantic page structure and content |
 | CSS3 | Responsive layouts, components, themes, and animations |
-| Vanilla JavaScript | Hash routing, mobile navigation, FAQ interactions, and configuration |
+| Vanilla JavaScript | Path routing, mobile navigation, FAQ interactions, and configuration |
 | Google Fonts | Archivo and Hanken Grotesk typography |
 | GitHub Pages | Static website hosting |
 
@@ -126,6 +126,7 @@ MRSPUCC/
 │       │   ├── autocad-beginners.js # Retained, not currently loaded
 │       │   └── felta-aisteam.js # Retained, not currently loaded
 │       └── script.js            # Routing, rendering, and interactive behavior
+├── 404.html                     # GitHub Pages fallback for direct section URLs
 ├── index.html                   # Page markup, content, navigation, and footer
 └── README.md                    # Project documentation
 ```
@@ -197,7 +198,7 @@ It can also be controlled manually using the `season` URL parameter:
 | `?season=off` | Disables the seasonal theme |
 
 ```text
-https://mrspucc.github.io/?season=christmas#home
+https://mrspucc.github.io/?season=christmas
 ```
 
 ## Deployment
