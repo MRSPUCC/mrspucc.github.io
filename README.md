@@ -122,9 +122,9 @@ MRSPUCC/
 │       │   ├── get-started.js
 │       │   ├── cpp-beginners.js
 │       │   ├── python-beginners.js
-│       │   ├── spike-prime.js
-│       │   ├── autocad-beginners.js
-│       │   └── felta-aisteam.js
+│       │   ├── spike-prime.js   # Retained, not currently loaded
+│       │   ├── autocad-beginners.js # Retained, not currently loaded
+│       │   └── felta-aisteam.js # Retained, not currently loaded
 │       └── script.js            # Routing, rendering, and interactive behavior
 ├── index.html                   # Page markup, content, navigation, and footer
 └── README.md                    # Project documentation
@@ -155,6 +155,7 @@ Update the placeholder content in `index.html` for:
 Publish member photos and names only with their consent.
 
 Each course is loaded from its own file under `assets/js/courses/`. Keep shared roadmap rendering and progress behavior in `assets/js/script.js`.
+Only Get Started, C++ for Beginners, and Python for Beginners are currently loaded in the public roadmap. Other course files remain in the folder for future completion, but are not shown on the site.
 
 ### Calendar Events
 
