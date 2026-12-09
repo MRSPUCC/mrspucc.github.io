@@ -1,0 +1,32 @@
+{
+  "2026": {
+    "2026-03-20": [
+      {
+        "title": "Eid'l Fitr",
+        "description": "Regular holiday nationwide."
+      }
+    ],
+    "2026-05-27": [
+      {
+        "title": "Eid'l Adha",
+        "description": "Regular holiday nationwide."
+      }
+    ],
+    "2026-10-31": [],
+    "2026-11-02": [
+      {
+        "title": "All Souls' Day",
+        "description": "Special non-working day nationwide."
+      }
+    ]
+  },
+  "2027": {
+    "2027-10-31": [],
+    "2027-11-02": [
+      {
+        "title": "All Souls' Day",
+        "description": "Special non-working day nationwide."
+      }
+    ]
+  }
+}

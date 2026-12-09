@@ -18,7 +18,7 @@
 
 ## About the Project
 
-The MRSP-UCC website is a responsive organization portal for the University of Caloocan City College of Engineering. It presents the society's vision, mission, skills, membership process, projects, officers, events, merchandise, and official contact channels.
+The MRSP-UCC website is a responsive organization portal for the University of Caloocan City College of Engineering. It presents the society's vision, mission, skills, membership process, projects, officers, events, store, and official contact channels.
 
 The project uses only HTML, CSS, and vanilla JavaScript, making it lightweight, portable, and straightforward to maintain. No package installation or build process is required.
 
@@ -44,6 +44,7 @@ Visit the deployed website at:
 - Lesson progress saved locally in the visitor's browser
 - Monthly calendar for upcoming workshops, build days, meetings, and competitions
 - Recurring robotics lab open hours with daily availability and on-duty hosts
+- Store catalog for club gear, with an upcoming electronics components category
 - External membership application support
 - Facebook, Instagram, and email contact links
 
@@ -55,7 +56,7 @@ Visit the deployed website at:
 | Projects | `#projects` | Showcase of member and organization projects |
 | Team | `#team` | Officer and organization leadership profiles |
 | Calendar | `#events` | Monthly events calendar and recurring robotics lab open hours |
-| Merchandise | `#merchandise` | Official organization apparel and gear |
+| Store | `#store` | Official organization apparel and gear, with electronics components planned |
 | Roadmap | `#roadmap` | Robotics courses, modules, lesson guides, and learning progress |
 | Join | `#join` | Eligibility, application process, commitments, and FAQs |
 
@@ -173,7 +174,7 @@ var EVENTS = [
 ];
 ```
 
-The calendar displays events for the selected month. Leave the array empty when there are no scheduled events.
+The calendar displays organization events and Philippine public holidays for the selected year. Holidays are fetched from the [Nager.Date API](https://date.nager.at/); official national holidays that the API omits or lists incorrectly are maintained in `assets/data/holiday-overrides.json`. Each year maps dates to replacement holiday lists; an empty list removes an API entry for that date. Current overrides follow [Proclamation No. 1006](https://lawphil.net/executive/proc/proc2025/proc_1006_2025.html), [Proclamation No. 1427](https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html), and the later [Eid'l Fitr](https://lawphil.net/executive/proc/proc2026/proc_1189_2026.html) and [Eid'l Adha](https://lawphil.net/executive/proc/proc2026/proc_1264_2026.html) proclamations. The page reports when holiday data cannot be loaded, while organization events remain available. Review the override file when a new national holiday proclamation is published, especially for Eid dates and additional special non-working days.
 
 ### Social Links
 

@@ -36,7 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208.2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209.10">
 </head>
 
 <body>
@@ -54,7 +54,7 @@
         <a href="#projects">Projects</a>
         <a href="#team">Team</a>
         <a href="#events">Calendar</a>
-        <a href="#merchandise">Merchandise</a>
+        <a href="#store">Store</a>
         <a href="#roadmap">Roadmap</a>
       </nav>
       <a class="cta" href="#join" aria-label="Join MRSP-UCC">
@@ -427,6 +427,13 @@
             <aside class="events-month-list" aria-labelledby="events-month-list-title">
               <h3 id="events-month-list-title">Events this month</h3>
               <div id="events-month-items" aria-live="polite"></div>
+              <button id="events-more-toggle" class="events-more-toggle" type="button"
+                aria-controls="events-month-items" aria-expanded="false" hidden></button>
+              <p id="holiday-data-status" class="holiday-data-status" role="status" aria-live="polite"></p>
+              <p class="holiday-data-source">Public holidays from
+                <a href="https://date.nager.at/" target="_blank" rel="noopener noreferrer">Nager.Date</a>;
+                official Philippine proclamation updates are supplemented locally.
+              </p>
             </aside>
           </div>
         </section>
@@ -686,12 +693,99 @@
       </div>
     </div>
 
-    <!-- MERCHANDISE -->
-    <div class="view page" id="v-merchandise" hidden>
+    <!-- STORE -->
+    <div class="view page" id="v-store" hidden>
       <div class="wrap">
-        <h1>Merchandise</h1>
-        <p class="sub">Official MRSP-UCC gear and apparel.</p>
-        <p class="empty-state">Official MRSP-UCC gear is coming soon.</p>
+        <header class="merchandise-heading">
+          <p class="merchandise-kicker">MRSP-UCC STORE</p>
+          <h1>Store</h1>
+          <p class="sub">Club gear is available now. Electronics components are coming soon.</p>
+        </header>
+
+        <section class="store-category" aria-labelledby="store-gear-title">
+          <div class="store-category-heading">
+            <div>
+              <p class="merchandise-kicker">APPAREL AND ACCESSORIES</p>
+              <h2 id="store-gear-title">Club Gear</h2>
+            </div>
+            <p>Official MRSP-UCC apparel and accessories.</p>
+          </div>
+
+          <div class="merchandise-grid">
+            <article class="merchandise-card">
+              <figure class="merchandise-image">
+                <img src="assets/images/merchandise/polo_shirt.png"
+                  alt="Front and back views of the MRSP-UCC polo shirt design"
+                  loading="lazy" decoding="async">
+              </figure>
+              <div class="merchandise-card-content">
+                <p class="merchandise-type">Apparel</p>
+                <h2>Polo Shirt</h2>
+                <p class="merchandise-price"><strong>₱550</strong><span>shirt only</span></p>
+                <div class="merchandise-sizes">
+                  <h3>Available sizes</h3>
+                  <ul aria-label="Available polo shirt sizes">
+                    <li>XS</li>
+                    <li>S</li>
+                    <li>M</li>
+                    <li>L</li>
+                    <li>XL</li>
+                    <li>XXL</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="merchandise-card">
+              <figure class="merchandise-image">
+                <img src="assets/images/merchandise/lanyard.png"
+                  alt="MRSP-UCC black-and-gold lanyard design"
+                  loading="lazy" decoding="async">
+              </figure>
+              <div class="merchandise-card-content">
+                <p class="merchandise-type">Accessory</p>
+                <h2>Lanyard</h2>
+                <p class="merchandise-price"><strong>₱50</strong><span>lanyard only</span></p>
+              </div>
+            </article>
+
+          </div>
+
+          <section class="merchandise-bundle" aria-labelledby="merchandise-bundle-title">
+            <div class="merchandise-bundle-content">
+              <p class="merchandise-type">Polo shirt + lanyard</p>
+              <h2 id="merchandise-bundle-title">Full Set</h2>
+              <p>Includes one polo shirt and one lanyard.</p>
+              <dl class="merchandise-tier-prices">
+                <div><dt>Members</dt><dd>₱600</dd></div>
+                <div><dt>Faculty / officers</dt><dd>₱630</dd></div>
+              </dl>
+              <a class="btn gold" href="https://forms.gle/ThxvmxVuEVVKsaWo7"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Open the MRSP-UCC club gear order form in a new tab">Open club gear order form</a>
+            </div>
+            <div class="merchandise-bundle-visual" aria-hidden="true">
+              <img src="assets/images/merchandise/polo_shirt.png" alt=""
+                loading="lazy" decoding="async">
+              <img src="assets/images/merchandise/lanyard.png" alt=""
+                loading="lazy" decoding="async">
+            </div>
+          </section>
+        </section>
+
+        <section class="store-components" aria-labelledby="store-components-title">
+          <div class="store-components-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="18" y="18" width="28" height="28" rx="3"></rect>
+              <path d="M24 7v11m8-11v11m8-11v11M24 46v11m8-11v11m8-11v11M7 24h11M7 32h11M7 40h11m28-16h11m-11 8h11m-11 8h11"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="store-components-status">Coming soon</p>
+            <h2 id="store-components-title">Electronics Components</h2>
+            <p>We’re preparing a component catalog. Product details and availability will appear here once they’re ready.</p>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -775,7 +869,7 @@
   <script src="assets/js/courses/get-started.js?v=20261208.2" defer></script>
   <script src="assets/js/courses/cpp-beginners.js?v=20261208.2" defer></script>
   <script src="assets/js/courses/python-beginners.js?v=20261208.2" defer></script>
-  <script src="assets/js/script.js?v=20261208.4" defer></script>
+  <script src="assets/js/script.js?v=20261209.4" defer></script>
 </body>
 
 </html>

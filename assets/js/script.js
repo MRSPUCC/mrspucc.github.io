@@ -57,10 +57,17 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") setM
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 var roadmapCompactLayout = window.matchMedia("(max-width: 860px)");
 
-// Add records as { date: "YYYY-MM-DD", title, time, location, description }.
+// Add one-off organization events as { date: "YYYY-MM-DD", title, time, location, description }.
 var EVENTS = [];
 var eventCalendarMonth = new Date();
 eventCalendarMonth.setDate(1);
+var publicHolidaysByYear = {};
+var publicHolidayRequests = {};
+var publicHolidayErrors = {};
+var holidayOverrides = {};
+var holidayOverridesLoaded = false;
+var holidayOverridesRequest = null;
+var holidayOverridesError = null;
 
 function getEventDate(dateString) {
   var parts = dateString.split("-").map(Number);
@@ -68,6 +75,145 @@ function getEventDate(dateString) {
   var date = new Date(parts[0], parts[1] - 1, parts[2]);
   if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 || date.getDate() !== parts[2]) return null;
   return date;
+}
+
+function validateHolidayOverrides(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("Holiday overrides must be an object keyed by year.");
+  }
+  Object.keys(data).forEach(function (year) {
+    var dates = data[year];
+    if (!/^\d{4}$/.test(year) || !dates || typeof dates !== "object" || Array.isArray(dates)) {
+      throw new Error("Invalid holiday override year: " + year);
+    }
+    Object.keys(dates).forEach(function (dateString) {
+      var date = getEventDate(dateString);
+      if (!date || date.getFullYear() !== Number(year) || !Array.isArray(dates[dateString])) {
+        throw new Error("Invalid holiday override date: " + dateString);
+      }
+      dates[dateString].forEach(function (holiday) {
+        if (!holiday || typeof holiday.title !== "string" || !holiday.title.trim()) {
+          throw new Error("Invalid holiday override for " + dateString);
+        }
+      });
+    });
+  });
+  return data;
+}
+
+function loadHolidayOverrides() {
+  if (holidayOverridesRequest) return;
+  holidayOverridesRequest = fetch("assets/data/holiday-overrides.json")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Holiday overrides returned HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      holidayOverrides = validateHolidayOverrides(data);
+      holidayOverridesLoaded = true;
+    })
+    .catch(function (error) {
+      holidayOverridesError = error;
+      console.error("Could not load Philippine holiday overrides.", error);
+    })
+    .then(function () {
+      if (eventCalendarMonth) renderEventsCalendar();
+    });
+}
+
+function normalizePublicHolidays(data, year) {
+  if (!Array.isArray(data)) throw new Error("Holiday API response was not a list.");
+  return data.filter(function (holiday) {
+    if (!holiday || typeof holiday.date !== "string" || typeof holiday.name !== "string") {
+      throw new Error("Holiday API returned an invalid holiday record.");
+    }
+    var date = getEventDate(holiday.date);
+    if (!date || date.getFullYear() !== year) {
+      throw new Error("Holiday API returned an invalid date for " + year + ".");
+    }
+    return holiday.countryCode === "PH" && holiday.global === true &&
+      Array.isArray(holiday.types) && holiday.types.indexOf("Public") !== -1;
+  }).map(function (holiday) {
+    return {
+      date: holiday.date,
+      title: holiday.name,
+      description: "Public holiday nationwide."
+    };
+  });
+}
+
+function loadPublicHolidays(year) {
+  if (Object.prototype.hasOwnProperty.call(publicHolidaysByYear, year) ||
+      publicHolidayRequests[year] || publicHolidayErrors[year]) return;
+
+  publicHolidayRequests[year] = fetch("https://date.nager.at/api/v3/PublicHolidays/" + year + "/PH")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Holiday API returned HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      publicHolidaysByYear[year] = normalizePublicHolidays(data, year);
+      delete publicHolidayErrors[year];
+    })
+    .catch(function (error) {
+      publicHolidayErrors[year] = error;
+      console.error("Could not load Philippine public holidays for " + year + ".", error);
+    })
+    .then(function () {
+      delete publicHolidayRequests[year];
+      if (eventCalendarMonth.getFullYear() === year) renderEventsCalendar();
+    });
+}
+
+function getPublicHolidaysForYear(year) {
+  var holidays = (publicHolidaysByYear[year] || []).slice();
+  var overrides = holidayOverrides[String(year)] || {};
+  Object.keys(overrides).forEach(function (dateString) {
+    holidays = holidays.filter(function (holiday) { return holiday.date !== dateString; });
+    overrides[dateString].forEach(function (holiday) {
+      holidays.push({
+        date: dateString,
+        title: holiday.title,
+        description: holiday.description || "Public holiday nationwide."
+      });
+    });
+  });
+  return holidays;
+}
+
+function updateHolidayDataStatus(year) {
+  var status = document.getElementById("holiday-data-status");
+  if (!status) return;
+  if (publicHolidayErrors[year]) {
+    status.textContent = "Could not load Philippine public holidays. Organization events remain available.";
+  } else if (publicHolidayRequests[year] ||
+      (!holidayOverridesLoaded && !holidayOverridesError)) {
+    status.textContent = "Loading Philippine public holidays...";
+  } else if (holidayOverridesError) {
+    status.textContent = "Public holidays loaded, but local official-holiday updates could not be loaded.";
+  } else {
+    status.textContent = "Public holidays loaded for " + year + ".";
+  }
+}
+
+function syncEventsMonthListHeight() {
+  var calendarCard = document.querySelector(".events-calendar-card");
+  var monthList = document.querySelector(".events-month-list");
+  if (!calendarCard || !monthList) return;
+  if (window.matchMedia("(max-width: 860px)").matches) {
+    monthList.classList.add("is-compact");
+    monthList.style.removeProperty("max-height");
+    monthList.style.removeProperty("overflow-y");
+    monthList.removeAttribute("tabindex");
+    return;
+  }
+  monthList.classList.remove("is-compact");
+  var calendarHeight = calendarCard.getBoundingClientRect().height;
+  if (!calendarHeight) return;
+  monthList.style.maxHeight = calendarHeight + "px";
+  monthList.style.overflowY = "auto";
+  if (monthList.scrollHeight > monthList.clientHeight) monthList.setAttribute("tabindex", "0");
+  else monthList.removeAttribute("tabindex");
 }
 
 function renderEventsCalendar() {
@@ -85,7 +231,10 @@ function renderEventsCalendar() {
   var monthEvents = EVENTS.filter(function (event) {
     var date = getEventDate(event.date);
     return date && date.getFullYear() === year && date.getMonth() === month;
-  });
+  }).concat(getPublicHolidaysForYear(year).filter(function (event) {
+    var date = getEventDate(event.date);
+    return date && date.getMonth() === month;
+  }));
   daysContainer.textContent = "";
 
   for (var week = 0; week < weekCount; week += 1) {
@@ -121,49 +270,76 @@ function renderEventsCalendar() {
   }
 
   var items = document.getElementById("events-month-items");
+  var monthList = document.querySelector(".events-month-list");
+  var moreToggle = document.getElementById("events-more-toggle");
   items.textContent = "";
+  monthList.classList.remove("is-expanded");
+  if (monthEvents.length > 3) {
+    var moreCount = monthEvents.length - 3;
+    moreToggle.hidden = false;
+    moreToggle.setAttribute("aria-expanded", "false");
+    moreToggle.setAttribute("data-more-count", String(moreCount));
+    moreToggle.textContent = "Show " + moreCount + " more " + (moreCount === 1 ? "event" : "events");
+  } else {
+    moreToggle.hidden = true;
+    moreToggle.removeAttribute("data-more-count");
+  }
   monthEvents.sort(function (a, b) { return a.date.localeCompare(b.date); });
   if (!monthEvents.length) {
     var empty = document.createElement("p");
     empty.className = "events-empty";
     empty.textContent = "No events scheduled this month yet. Check back for updates.";
     items.appendChild(empty);
-    return;
+  } else {
+    var list = document.createElement("div");
+    list.className = "event-list";
+    monthEvents.forEach(function (event) {
+      var date = getEventDate(event.date);
+      var article = document.createElement("article");
+      var time = document.createElement("time");
+      var title = document.createElement("h4");
+      article.className = "event-item";
+      time.dateTime = event.date;
+      time.textContent = date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
+        (event.time ? " · " + event.time : "");
+      title.textContent = event.title;
+      article.appendChild(time);
+      article.appendChild(title);
+      if (event.description) {
+        var description = document.createElement("p");
+        description.textContent = event.description;
+        article.appendChild(description);
+      }
+      if (event.location) {
+        var location = document.createElement("p");
+        location.className = "event-item-location";
+        location.textContent = event.location;
+        article.appendChild(location);
+      }
+      list.appendChild(article);
+    });
+    items.appendChild(list);
   }
 
-  var list = document.createElement("div");
-  list.className = "event-list";
-  monthEvents.forEach(function (event) {
-    var date = getEventDate(event.date);
-    var article = document.createElement("article");
-    var time = document.createElement("time");
-    var title = document.createElement("h4");
-    article.className = "event-item";
-    time.dateTime = event.date;
-    time.textContent = date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) +
-      (event.time ? " · " + event.time : "");
-    title.textContent = event.title;
-    article.appendChild(time);
-    article.appendChild(title);
-    if (event.description) {
-      var description = document.createElement("p");
-      description.textContent = event.description;
-      article.appendChild(description);
-    }
-    if (event.location) {
-      var location = document.createElement("p");
-      location.className = "event-item-location";
-      location.textContent = event.location;
-      article.appendChild(location);
-    }
-    list.appendChild(article);
-  });
-  items.appendChild(list);
+  updateHolidayDataStatus(year);
+  syncEventsMonthListHeight();
+  loadHolidayOverrides();
+  loadPublicHolidays(year);
 }
 
 function initializeEventsCalendar() {
   var previousButton = document.getElementById("events-previous-month");
   if (!previousButton) return;
+  var monthList = document.querySelector(".events-month-list");
+  var moreToggle = document.getElementById("events-more-toggle");
+  moreToggle.addEventListener("click", function () {
+    var expanded = monthList.classList.toggle("is-expanded");
+    moreToggle.setAttribute("aria-expanded", String(expanded));
+    moreToggle.textContent = expanded
+      ? "Show fewer events"
+      : "Show " + moreToggle.getAttribute("data-more-count") + " more " +
+        (moreToggle.getAttribute("data-more-count") === "1" ? "event" : "events");
+  });
   previousButton.addEventListener("click", function () {
     eventCalendarMonth.setMonth(eventCalendarMonth.getMonth() - 1);
     renderEventsCalendar();
@@ -172,6 +348,7 @@ function initializeEventsCalendar() {
     eventCalendarMonth.setMonth(eventCalendarMonth.getMonth() + 1);
     renderEventsCalendar();
   });
+  window.addEventListener("resize", syncEventsMonthListHeight);
   renderEventsCalendar();
 }
 
@@ -1279,6 +1456,7 @@ function initializeRoadmap() {
 
 function route() {
   var h = (location.hash || "#home").slice(1);
+  if (h === "merchandise") h = "store";
   if (!document.getElementById("v-" + h)) h = "home";
   if (h !== "roadmap") {
     if (!document.getElementById("roadmap-complete-modal").hidden) closeRoadmapComplete(false);
@@ -1287,6 +1465,7 @@ function route() {
   }
   document.querySelectorAll(".view").forEach(function (v) { v.hidden = v.id !== "v-" + h; });
   var activeView = document.getElementById("v-" + h);
+  if (h === "events") syncEventsMonthListHeight();
   if (h === "roadmap" && roadmapActiveCourseId) closeRoadmapCourse();
   if (!firstRoute) {
     activeView.classList.remove("view-enter");
