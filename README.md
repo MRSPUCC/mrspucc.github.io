@@ -5,7 +5,7 @@
 
   **The official web presence of the Mechatronics and Robotics Society of the Philippines at the University of Caloocan City.**
 
-  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://mrspucc.github.io/)
+  [![Website](https://img.shields.io/badge/Website-Live-f1c232?style=for-the-badge)](https://mrspucc.org/)
   [![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-111111?style=for-the-badge&logo=github)](https://pages.github.com/)
   [![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/HTML)
   [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/CSS)
@@ -26,7 +26,7 @@ The project uses only HTML, CSS, and vanilla JavaScript, making it lightweight, 
 
 Visit the deployed website at:
 
-**https://mrspucc.github.io/**
+**https://mrspucc.org/**
 
 ## Features
 
