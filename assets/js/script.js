@@ -35,6 +35,43 @@ if (membershipHomeStatusMessage) {
 if (homeJoinCta) homeJoinCta.textContent = applicationOpen ? "Apply to join" : "Membership information";
 if (applicationLabel) applicationLabel.textContent = applicationOpen ? "Apply now" : "Applications closed";
 var HOME_TITLE = document.title;
+var ROUTE_PATHS = {
+  home: "/",
+  projects: "/projects",
+  team: "/team",
+  events: "/calendar",
+  store: "/store",
+  roadmap: "/roadmap",
+  join: "/join"
+};
+function routeNameForPath(pathname) {
+  var path = pathname.replace(/\/+$/, "") || "/";
+  return Object.keys(ROUTE_PATHS).find(function (name) { return ROUTE_PATHS[name] === path; }) || null;
+}
+function routeNameForHash(hash) {
+  var name = hash.slice(1);
+  if (name === "merchandise") name = "store";
+  return Object.prototype.hasOwnProperty.call(ROUTE_PATHS, name) ? name : null;
+}
+
+document.addEventListener("click", function (event) {
+  if (!(event.target instanceof Element) || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  var link = event.target.closest("a");
+  if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+  var url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
+  var hashRoute = url.hash ? routeNameForHash(url.hash) : null;
+  if (url.hash && !hashRoute) return;
+  var route = routeNameForPath(url.pathname) || hashRoute;
+  if (!route) return;
+
+  event.preventDefault();
+  var nextUrl = ROUTE_PATHS[route] + (url.search || location.search);
+  if (location.pathname !== ROUTE_PATHS[route] || location.search !== (url.search || location.search) ||
+      location.hash) history.pushState(null, "", nextUrl);
+  routeView();
+});
 var nav = document.getElementById("site-nav");
 var toggle = document.querySelector(".nav-toggle");
 var firstRoute = true;
@@ -103,7 +140,7 @@ function validateHolidayOverrides(data) {
 
 function loadHolidayOverrides() {
   if (holidayOverridesRequest) return;
-  holidayOverridesRequest = fetch("assets/data/holiday-overrides.json")
+  holidayOverridesRequest = fetch("/assets/data/holiday-overrides.json")
     .then(function (response) {
       if (!response.ok) throw new Error("Holiday overrides returned HTTP " + response.status);
       return response.json();
@@ -873,7 +910,7 @@ function renderRoadmapComponent(component) {
       roadmapEscape(pin[1]) + '</td><td>' + roadmapEscape(pin[2]) + '</td></tr>';
   }).join("");
   return '<section class="roadmap-component">' +
-    '<div class="roadmap-component-intro"><img src="assets/components/' + roadmapEscape(component.photo) +
+    '<div class="roadmap-component-intro"><img src="/assets/components/' + roadmapEscape(component.photo) +
     '" alt="' + name + '" loading="lazy" decoding="async"><div><h5>' + name +
     '</h5><p>' + roadmapEscape(component.description) + '</p></div></div>' +
     '<div class="roadmap-pin-table"><table><caption class="sr-only">' + name + ' Arduino Uno wiring</caption>' +
@@ -1357,7 +1394,7 @@ function initializeRoadmapImageLightbox() {
 
 function initializeRoadmap() {
   loadRoadmapProgress();
-  nav.querySelector('a[href="#roadmap"]').addEventListener("click", function () {
+  nav.querySelector('a[href="/roadmap"]').addEventListener("click", function () {
     if (roadmapActiveCourseId) closeRoadmapCourse();
     setMenu(false);
   });
@@ -1454,13 +1491,23 @@ function initializeRoadmap() {
   renderRoadmapCatalog();
 }
 
-function route() {
-  var currentHash = location.hash;
-  var h = (currentHash || "#home").slice(1);
-  if (h === "merchandise") h = "store";
-  if (!document.getElementById("v-" + h)) h = "home";
-  if (h === "home" && currentHash === "#home") {
-    history.replaceState(null, "", location.pathname + location.search);
+function routeView() {
+  var h = routeNameForPath(location.pathname);
+  if (h && location.pathname !== ROUTE_PATHS[h]) {
+    history.replaceState(null, "", ROUTE_PATHS[h] + location.search + location.hash);
+  }
+  if (location.hash) {
+    var legacyRoute = routeNameForHash(location.hash);
+    if (legacyRoute) {
+      h = legacyRoute;
+      history.replaceState(null, "", ROUTE_PATHS[h] + location.search);
+    } else if (h && !firstRoute) {
+      return;
+    }
+  }
+  if (!h) {
+    h = "home";
+    history.replaceState(null, "", "/" + location.search);
   }
   if (h !== "roadmap") {
     if (!document.getElementById("roadmap-complete-modal").hidden) closeRoadmapComplete(false);
@@ -1477,9 +1524,7 @@ function route() {
     activeView.classList.add("view-enter");
   }
   document.querySelectorAll(".bar a").forEach(function (a) {
-    var href = a.getAttribute("href");
-    var linkRoute = href === "./" ? "home" : href.slice(1);
-    if (linkRoute === h) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === ROUTE_PATHS[h]) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   var heading = document.querySelector("#v-" + h + " h1");
@@ -1492,7 +1537,8 @@ function route() {
   }
   firstRoute = false;
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("popstate", routeView);
+window.addEventListener("hashchange", routeView);
 initializeEventsCalendar();
 initializeRoadmap();
-route();
+routeView();

@@ -31,10 +31,10 @@
       ]
     }
   </script>
-  <link rel="icon" href="./assets/images/icons/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="./assets/images/icons/favicon-48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="./assets/images/icons/favicon-64.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="./assets/images/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/assets/images/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/images/icons/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/images/icons/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png" sizes="180x180">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -42,6 +42,23 @@
     rel="stylesheet">
   <script>
     (function () {
+      var redirect = new URLSearchParams(location.search).get("redirect");
+      if (redirect) {
+        if (redirect.charAt(0) === "/" && redirect.charAt(1) !== "/") {
+          try {
+            var target = new URL(redirect, location.origin);
+            if (target.origin === location.origin) {
+              history.replaceState(null, "", target.pathname + target.search + target.hash);
+            } else {
+              history.replaceState(null, "", "/");
+            }
+          } catch (error) {
+            history.replaceState(null, "", "/");
+          }
+        } else {
+          history.replaceState(null, "", "/");
+        }
+      }
       var season = new URLSearchParams(location.search).get("season");
       var date = new Date();
       var inSeason = date.getMonth() === 11 || (date.getMonth() === 0 && date.getDate() <= 6);
@@ -50,7 +67,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209.11">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261209.11">
 </head>
 
 <body>
@@ -60,18 +77,18 @@
   </div>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="./" aria-label="MRSP-UCC home">
-        <img class="brand-mark" src="./assets/images/brand/mark.png" alt="" width="500" height="500">
+      <a class="brand" href="/" aria-label="MRSP-UCC home">
+        <img class="brand-mark" src="/assets/images/brand/mark.png" alt="" width="500" height="500">
       </a>
       <nav id="site-nav" aria-label="Main">
-        <a href="./">Home</a>
-        <a href="#projects">Projects</a>
-        <a href="#team">Team</a>
-        <a href="#events">Calendar</a>
-        <a href="#store">Store</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+        <a href="/team">Team</a>
+        <a href="/calendar">Calendar</a>
+        <a href="/store">Store</a>
+        <a href="/roadmap">Roadmap</a>
       </nav>
-      <a class="cta" href="#join" aria-label="Join MRSP-UCC">
+      <a class="cta" href="/join" aria-label="Join MRSP-UCC">
         <span class="cta-label">Join</span>
         <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="9" cy="8" r="3"></circle>
@@ -143,8 +160,8 @@
             <p>MRSP-UCC is the robotics and engineering society at the University of Caloocan City, College of
               Engineering.</p>
             <div class="hero-cta">
-              <a id="home-join-cta" class="btn gold" href="#join">Apply to join</a>
-              <a class="btn line" href="#roadmap">Explore the Roadmap</a>
+              <a id="home-join-cta" class="btn gold" href="/join">Apply to join</a>
+              <a class="btn line" href="/roadmap">Explore the Roadmap</a>
             </div>
             <div class="membership-home-status">
               <span id="membership-home-status-message">Membership applications are open.</span>
@@ -158,7 +175,7 @@
                   d="M65 70V430M105 70V430M145 70V430M185 70V430M225 70V430M265 70V430M305 70V430M345 70V430M385 70V430M425 70V430M465 70V430" />
               </g>
             </svg>
-            <img class="hero-mark" src="./assets/images/brand/mark.png" width="500" height="500" fetchpriority="high"
+            <img class="hero-mark" src="/assets/images/brand/mark.png" width="500" height="500" fetchpriority="high"
               alt="MRSP-UCC organization mark">
           </div>
         </div>
@@ -251,13 +268,13 @@
       </section>
 
       <div class="band">
-        <img class="season-santa" src="./assets/images/theme/santa_sleigh.svg" alt="" width="270" height="120" loading="lazy">
+        <img class="season-santa" src="/assets/images/theme/santa_sleigh.svg" alt="" width="270" height="120" loading="lazy">
         <div class="wrap">
           <div class="season-wreath" aria-hidden="true">
-            <img src="./assets/images/theme/wreath.svg" alt="" width="78" height="78" loading="lazy">
+            <img src="/assets/images/theme/wreath.svg" alt="" width="78" height="78" loading="lazy">
           </div>
           <h2>Ready to build something?</h2>
-          <a class="btn dark" href="#join">Join MRSP-UCC</a>
+          <a class="btn dark" href="/join">Join MRSP-UCC</a>
         </div>
       </div>
     </div>
@@ -510,7 +527,7 @@
         </div>
 
         <div class="join-actions" role="group" aria-label="Membership application">
-          <a id="apply" class="join-application" href="#join" aria-disabled="true" tabindex="-1">
+          <a id="apply" class="join-application" href="/join" aria-disabled="true" tabindex="-1">
             <b>Membership application</b>
             <span class="go"><span id="apply-label">Apply now</span><span class="go-arrow" aria-hidden="true">→</span></span>
           </a>
@@ -728,7 +745,7 @@
           <div class="merchandise-grid">
             <article class="merchandise-card">
               <figure class="merchandise-image">
-                <img src="assets/images/merchandise/polo_shirt.png"
+                <img src="/assets/images/merchandise/polo_shirt.png"
                   alt="Front and back views of the MRSP-UCC polo shirt design"
                   loading="lazy" decoding="async">
               </figure>
@@ -752,7 +769,7 @@
 
             <article class="merchandise-card">
               <figure class="merchandise-image">
-                <img src="assets/images/merchandise/lanyard.png"
+                <img src="/assets/images/merchandise/lanyard.png"
                   alt="MRSP-UCC black-and-gold lanyard design"
                   loading="lazy" decoding="async">
               </figure>
@@ -779,9 +796,9 @@
                 aria-label="Open the MRSP-UCC club gear order form in a new tab">Open club gear order form</a>
             </div>
             <div class="merchandise-bundle-visual" aria-hidden="true">
-              <img src="assets/images/merchandise/polo_shirt.png" alt=""
+              <img src="/assets/images/merchandise/polo_shirt.png" alt=""
                 loading="lazy" decoding="async">
-              <img src="assets/images/merchandise/lanyard.png" alt=""
+              <img src="/assets/images/merchandise/lanyard.png" alt=""
                 loading="lazy" decoding="async">
             </div>
           </section>
@@ -882,10 +899,10 @@
     </div>
   </div>
 
-  <script src="assets/js/courses/get-started.js?v=20261208.2" defer></script>
-  <script src="assets/js/courses/cpp-beginners.js?v=20261208.2" defer></script>
-  <script src="assets/js/courses/python-beginners.js?v=20261208.2" defer></script>
-  <script src="assets/js/script.js?v=20261209.5" defer></script>
+  <script src="/assets/js/courses/get-started.js?v=20261209.1" defer></script>
+  <script src="/assets/js/courses/cpp-beginners.js?v=20261208.2" defer></script>
+  <script src="/assets/js/courses/python-beginners.js?v=20261208.2" defer></script>
+  <script src="/assets/js/script.js?v=20261209.6" defer></script>
 </body>
 
 </html>

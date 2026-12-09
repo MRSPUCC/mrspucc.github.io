@@ -178,11 +178,11 @@ window.MRSP_ROADMAP_COURSES.push(
                     <div class="rounded-2xl bg-white border border-stone-200 p-4">
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
+                          <img src="/assets/components/breadboard.jpg" alt="Solderless Breadboard" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Solderless Breadboard</p>
                         </div>
                         <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2 text-center">
-                          <img src="assets/components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
+                          <img src="/assets/components/jumper-wires.jpg" alt="Jumper Wires M-M M-F F-F" class="w-full h-36 object-contain mx-auto rounded-lg" loading="lazy" decoding="async">
                           <p class="text-[11px] font-bold text-ink mt-1.5">Jumper Wires (M-M / M-F / F-F)</p>
                         </div>
                       </div>
@@ -260,15 +260,15 @@ window.MRSP_ROADMAP_COURSES.push(
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="/assets/components/arduino-uno.png" alt="Arduino Uno" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Arduino Uno (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="/assets/components/esp32.jpg" alt="ESP32 Board" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">ESP32 Wi-Fi/BT (MCU)</p>
                       </div>
                       <div class="rounded-xl overflow-hidden border border-stone-200 bg-cream p-2.5 text-center">
-                        <img src="assets/components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
+                        <img src="/assets/components/raspberry-pi.jpg" alt="Raspberry Pi" class="w-full h-28 object-contain mx-auto" loading="lazy" decoding="async">
                         <p class="text-[11px] font-bold text-ink mt-1.5">Raspberry Pi (SBC)</p>
                       </div>
                     </div>

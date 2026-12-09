@@ -31,7 +31,7 @@ Visit the deployed website at:
 ## Features
 
 - Responsive navigation for desktop and mobile devices
-- Hash-based navigation with dedicated organization sections
+- Clean page URLs for dedicated organization sections
 - Membership eligibility, application steps, commitments, and FAQ content
 - Accessible FAQ controls built with native HTML elements
 - Automatic Christmas theme from December through early January
@@ -53,12 +53,12 @@ Visit the deployed website at:
 | Section | Route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Organization overview, vision, mission, and areas of expertise |
-| Projects | `#projects` | Showcase of member and organization projects |
-| Team | `#team` | Officer and organization leadership profiles |
-| Calendar | `#events` | Monthly events calendar and recurring robotics lab open hours |
-| Store | `#store` | Official organization apparel and gear, with electronics components planned |
-| Roadmap | `#roadmap` | Robotics courses, modules, lesson guides, and learning progress |
-| Join | `#join` | Eligibility, application process, commitments, and FAQs |
+| Projects | `/projects` | Showcase of member and organization projects |
+| Team | `/team` | Officer and organization leadership profiles |
+| Calendar | `/calendar` | Monthly events calendar and recurring robotics lab open hours |
+| Store | `/store` | Official organization apparel and gear, with electronics components planned |
+| Roadmap | `/roadmap` | Robotics courses, modules, lesson guides, and learning progress |
+| Join | `/join` | Eligibility, application process, commitments, and FAQs |
 
 ## Technology Stack
 
@@ -66,7 +66,7 @@ Visit the deployed website at:
 | --- | --- |
 | HTML5 | Semantic page structure and content |
 | CSS3 | Responsive layouts, components, themes, and animations |
-| Vanilla JavaScript | Hash-based section routing with a clean root URL for Home, mobile navigation, FAQ interactions, and configuration |
+| Vanilla JavaScript | Path-based section routing, mobile navigation, FAQ interactions, and configuration |
 | Google Fonts | Archivo and Hanken Grotesk typography |
 | GitHub Pages | Static website hosting |
 
@@ -100,6 +100,8 @@ Open:
 http://localhost:8000
 ```
 
+The basic Python server supports the homepage, but it does not serve the GitHub Pages fallback for clean-route refreshes. Direct route visits and refreshes work on GitHub Pages through `404.html`; local testing of that behavior requires a server configured to use the same fallback.
+
 Alternatively, open `index.html` directly in a browser.
 
 ## Project Structure
@@ -127,6 +129,7 @@ MRSPUCC/
 │       │   ├── autocad-beginners.js # Retained, not currently loaded
 │       │   └── felta-aisteam.js # Retained, not currently loaded
 │       └── script.js            # Routing, rendering, and interactive behavior
+├── 404.html                     # GitHub Pages fallback for direct section URLs
 ├── index.html                   # Page markup, content, navigation, and footer
 └── README.md                    # Project documentation
 ```
