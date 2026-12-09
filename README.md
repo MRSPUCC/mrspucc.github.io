@@ -11,7 +11,7 @@
   [![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=ffffff)](https://developer.mozilla.org/docs/Web/CSS)
   [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-  [View the Website](https://mrspucc.github.io/) · [Report an Issue](https://github.com/MRSPUCC/MRSPUCC/issues) · [Request a Feature](https://github.com/MRSPUCC/MRSPUCC/issues/new)
+  [View the Website](https://mrspucc.org/) · [Report an Issue](https://github.com/MRSPUCC/MRSPUCC/issues) · [Request a Feature](https://github.com/MRSPUCC/MRSPUCC/issues/new)
 </div>
 
 ---
@@ -52,7 +52,7 @@ Visit the deployed website at:
 
 | Section | Route | Purpose |
 | --- | --- | --- |
-| Home | `#home` | Organization overview, vision, mission, and areas of expertise |
+| Home | `/` | Organization overview, vision, mission, and areas of expertise |
 | Projects | `#projects` | Showcase of member and organization projects |
 | Team | `#team` | Officer and organization leadership profiles |
 | Calendar | `#events` | Monthly events calendar and recurring robotics lab open hours |
@@ -66,7 +66,7 @@ Visit the deployed website at:
 | --- | --- |
 | HTML5 | Semantic page structure and content |
 | CSS3 | Responsive layouts, components, themes, and animations |
-| Vanilla JavaScript | Hash routing, mobile navigation, FAQ interactions, and configuration |
+| Vanilla JavaScript | Hash-based section routing with a clean root URL for Home, mobile navigation, FAQ interactions, and configuration |
 | Google Fonts | Archivo and Hanken Grotesk typography |
 | GitHub Pages | Static website hosting |
 
@@ -198,7 +198,7 @@ It can also be controlled manually using the `season` URL parameter:
 | `?season=off` | Disables the seasonal theme |
 
 ```text
-https://mrspucc.github.io/?season=christmas#home
+https://mrspucc.org/?season=christmas
 ```
 
 ## Deployment

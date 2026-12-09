@@ -1455,9 +1455,13 @@ function initializeRoadmap() {
 }
 
 function route() {
-  var h = (location.hash || "#home").slice(1);
+  var currentHash = location.hash;
+  var h = (currentHash || "#home").slice(1);
   if (h === "merchandise") h = "store";
   if (!document.getElementById("v-" + h)) h = "home";
+  if (h === "home" && currentHash === "#home") {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   if (h !== "roadmap") {
     if (!document.getElementById("roadmap-complete-modal").hidden) closeRoadmapComplete(false);
     var lightbox = document.getElementById("roadmap-image-lightbox");
@@ -1473,7 +1477,9 @@ function route() {
     activeView.classList.add("view-enter");
   }
   document.querySelectorAll(".bar a").forEach(function (a) {
-    if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page");
+    var href = a.getAttribute("href");
+    var linkRoute = href === "./" ? "home" : href.slice(1);
+    if (linkRoute === h) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   var heading = document.querySelector("#v-" + h + " h1");
