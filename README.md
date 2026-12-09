@@ -205,6 +205,8 @@ https://mrspucc.org/?season=christmas
 
 The website is designed for static hosting and is currently deployed through GitHub Pages.
 
+The root page is the canonical URL (`https://mrspucc.org/`). Section views use hash routes, so the sitemap lists only the root URL. The sitemap and crawler rules are available at `/sitemap.xml` and `/robots.txt`.
+
 To deploy a new version:
 
 1. Commit the changes to the repository.
